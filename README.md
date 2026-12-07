@@ -1,43 +1,15 @@
-# 인스타 프로필 연동 다운로드 허브 (미니멀 피드 그리드)
+# 박준효의 AI 자료실 · @odnaw.t
 
-인스타그램 프로필 링크에 연결해 **HTML 템플릿 + PDF 안내자료**를 배포하는 모바일 최적화 정적 웹사이트입니다.  
-별도 빌드 과정이나 백엔드 없이 **파일 수정 후 바로 무료 배포**할 수 있습니다.
+인스타그램 [@odnaw.t](https://www.instagram.com/odnaw.t/)에서 소개하는 AI·에듀테크 자료를 무료로 공유하는 다운로드 허브입니다.
 
----
+- 프로덕션: https://insta-download-hub.vercel.app/
+- 첫 자료 #001: https://insta-download-hub.vercel.app/?post=001
+- `posts/001/template.html`: Aside 2.0 활용 팁·프롬프트 모음집 HTML
+- `posts/001/guide.pdf`: PDF 10쪽
+- `posts/001/thumb.jpg`: 카드뉴스 표지
 
-## 폴더 구조
+## 자료 추가
 
-```text
-insta-download-hub/
-├── index.html          # 메인 페이지 (3열 인스타 피드 그리드)
-├── styles.css          # Pretendard 기반 미니멀 스타일
-├── app.js              # 검색, 카테고리, 바텀시트, 모바일/인앱 분기 UX
-├── data/
-│   └── posts.js        # ⭐ 프로필 정보 + 게시물 목록 (운영 시 여기만 수정)
-└── posts/
-    └── 001/
-        ├── template.html   # 샘플 인터랙티브 HTML 템플릿
-        └── guide.html      # 샘플 안내자료 (실제 배포 시 guide.pdf 권장)
-```
+새 자료는 `posts/002/`부터 번호 순서로 파일을 넣고 `data/posts.js`의 POSTS 배열 맨 위에 실제 제목, 설명, 링크, 썸네일, 용량을 추가합니다. `main` 브랜치에 커밋하면 Vercel에 자동 배포됩니다.
 
----
-
-## 새 인스타 게시물 추가 방법 (30초)
-
-1. `posts/005/` 폴더를 만들고 아래 파일을 넣습니다.
-   - `template.html` (웹 실행 & 다운로드용 HTML)
-   - `guide.pdf` (안내자료 PDF)
-   - `thumb.jpg` *(선택: 인스타 피드 커버 이미지. 비워두면 깔끔한 타이포 카드가 자동 생성됩니다)*
-2. `data/posts.js`의 `POSTS` 배열 **맨 위**에 항목 1개를 추가합니다.
-3. 호스팅(Cloudflare Pages / Vercel / Netlify / GitHub Pages)에 올리면 끝!
-
----
-
-## 인스타 운영 꿀팁
-
-- **스토리 / DM 자동화(ManyChat 등) 직링크 지원**:  
-  `https://내도메인.com/?post=004` 처럼 링크를 걸면 페이지가 열리자마자 **#004 게시물의 바텀시트가 자동으로 펼쳐집니다.**
-- **모바일 HTML 깨짐 방지**:  
-  모바일 접속자는 **‘템플릿 바로 써보기 (Web)’**로 즉시 사용하고, **‘HTML 원본 받기’**를 누르면 *링크 복사 후 PC에서 열기* 안내가 자동으로 나타납니다.
-- **인앱 브라우저 안내**:  
-  인스타그램·카카오톡 인앱 브라우저로 들어온 방문자에게만 상단 외부 브라우저 안내 바가 자동 표시됩니다.
+게시물 직링크는 `https://insta-download-hub.vercel.app/?post=002` 형식입니다. 로그인 없이 열람 및 파일 다운로드가 가능합니다.
