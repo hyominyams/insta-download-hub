@@ -117,7 +117,7 @@
     const latest = posts.find((p) => p.isNew) || posts[0];
     if (latest) {
       els.latestTitle.textContent = `#${latest.id} ${latest.title}`;
-      els.latestSub.textContent = `최신 게시물 · HTML 템플릿 + PDF 안내자료`;
+      els.latestSub.textContent = `최신 자료 · HTML + PDF 무료 다운로드`;
       els.latestCard.addEventListener("click", () => openSheet(latest.id));
     } else {
       els.latestCard.style.display = "none";
@@ -169,7 +169,7 @@
       els.feedGrid.innerHTML = `
         <div class="empty-state">
           일치하는 게시물이 없습니다.<br />
-          게시물 번호(예: #004)나 다른 키워드로 검색해 보세요.
+          게시물 번호(예: #001)나 다른 키워드로 검색해 보세요.
         </div>
       `;
       return;
@@ -227,7 +227,7 @@
         <div>
           <div class="sheet-badges">
             <span class="sheet-pill dark mono">POST #${escapeHtml(post.id)}</span>
-            <span class="sheet-pill">HTML 템플릿</span>
+            <span class="sheet-pill">HTML 가이드</span>
             <span class="sheet-pill">PDF 안내서</span>
           </div>
           <h2 id="sheet-title" class="sheet-title">${escapeHtml(post.title)}</h2>
@@ -249,7 +249,7 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span>템플릿 바로 써보기 (Web)</span>
+          <span>HTML 가이드 바로 보기 (Web)</span>
           <span aria-hidden="true">↗</span>
         </a>
 
@@ -260,8 +260,8 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>PDF 안내자료</span>
-            <span class="btn-sublabel">바로 보기 · ${escapeHtml(post.pdfSize || "PDF")}</span>
+            <span>PDF 바로 보기</span>
+            <span class="btn-sublabel">${escapeHtml(post.pdfSize || "PDF")}</span>
           </a>
 
           <button id="html-download-btn" type="button" class="btn-secondary">
@@ -269,11 +269,12 @@
             <span class="btn-sublabel">PC 권장 · ${escapeHtml(post.htmlSize || "HTML")}</span>
           </button>
         </div>
+        <a class="btn-secondary pdf-direct" href="${escapeHtml(post.pdfUrl || "#")}" download="${escapeHtml(post.pdfFileName || `post-${post.id}.pdf`)}"><span>PDF 원본 다운로드 ↓</span><span class="btn-sublabel">${escapeHtml(post.pdfSize || "PDF")}</span></a>
       </div>
 
       <div id="mobile-html-helper" class="mobile-html-helper">
         <strong>모바일에서는 HTML 원본이 바로 실행되지 않을 수 있어요.</strong><br />
-        위 <b>‘템플릿 바로 써보기’</b>로 바로 사용하시거나, 링크를 복사해 PC에서 원본을 받아보세요.
+        위 <b>‘HTML 가이드 바로 보기’</b>로 바로 사용하시거나, 링크를 복사해 PC에서 원본을 받아보세요.
         <div class="helper-actions">
           <button id="helper-copy-btn" type="button" class="helper-btn dark">이 게시물 링크 복사</button>
           <a
@@ -304,15 +305,13 @@
     const mobileHelper = document.getElementById("mobile-html-helper");
 
     dlBtn.addEventListener("click", () => {
+      triggerDirectDownload(
+        post.downloadHtmlUrl || post.templateUrl,
+        post.downloadFileName || `post-${post.id}.html`
+      );
+      showToast("HTML 원본 파일 다운로드를 시작합니다");
       if (isMobileDevice() || isInAppBrowser()) {
         mobileHelper.classList.add("visible");
-        mobileHelper.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } else {
-        triggerDirectDownload(
-          post.downloadHtmlUrl || post.templateUrl,
-          post.downloadFileName || `post-${post.id}.html`
-        );
-        showToast("HTML 원본 파일 다운로드를 시작합니다");
       }
     });
 

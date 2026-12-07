@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>자료 아카이브 · 인스타 게시물 다운로드</title>
-  <meta name="description" content="인스타그램 게시물 속 HTML 템플릿과 PDF 안내자료를 한눈에 보고 바로 실행하거나 다운로드할 수 있는 아카이브 페이지입니다." />
-  <meta name="theme-color" content="#FAFAFA" />
+  <title>박준효의 AI 자료실 · @odnaw.t</title>
+  <meta name="description" content="박준효의 AI 자료실. 인스타그램에서 소개한 AI·에듀테크 활용자료를 무료로 확인하고 다운로드하세요." />
+  <meta name="theme-color" content="#ffffff" />
 
   <!-- Pretendard Variable (깔끔한 한글/영문 웹폰트) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
@@ -32,12 +32,12 @@
         <div id="profile-avatar" class="avatar"></div>
         <div class="profile-meta">
           <div class="handle-row">
-            <a id="profile-handle" class="handle" href="#" target="_blank" rel="noopener noreferrer">@your.instagram</a>
+            <a id="profile-handle" class="handle" href="#" target="_blank" rel="noopener noreferrer">@odnaw.t</a>
             <svg id="verified-badge" class="verified-badge" viewBox="0 0 20 20" fill="currentColor" aria-label="인증 배지">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
             </svg>
           </div>
-          <p id="profile-bio" class="bio"></p>
+          <div class="profile-name">박준효의 AI 자료실</div><p id="profile-bio" class="bio"></p>
         </div>
       </div>
       <div id="total-pill" class="total-pill mono">자료 0</div>
@@ -55,7 +55,7 @@
         type="search"
         inputmode="search"
         autocomplete="off"
-        placeholder="게시물 번호(#004) 또는 키워드 검색"
+        placeholder="게시물 번호(#001) 또는 키워드 검색"
         aria-label="게시물 검색"
       />
       <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기">×</button>
@@ -81,7 +81,7 @@
     <!-- 3열 인스타 피드 미러링 그리드 -->
     <section aria-label="게시물 자료 그리드">
       <div class="feed-header">
-        <span>피드에서 바로 선택</span>
+        <span>자료 피드 · RESOURCE ARCHIVE</span>
         <span id="feed-count" class="mono">0개</span>
       </div>
       <div id="feed-grid" class="feed-grid" style="margin-top: 8px;"></div>
