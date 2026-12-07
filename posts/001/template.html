@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 미니멀 루틴 트래커 · 샘플 템플릿</title>
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 48px;
+      background: #fafafa;
+      color: #111827;
+      font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      letter-spacing: -0.025em;
+    }
+    .wrap {
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .back-link {
+      color: #52525b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .pill {
+      background: #111827;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 18px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .sub {
+      margin: 0;
+      font-size: 13px;
+      color: #71717a;
+    }
+    .progress-bar {
+      margin-top: 14px;
+      height: 8px;
+      border-radius: 999px;
+      background: #f4f4f5;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #111827;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #52525b;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      cursor: pointer;
+    }
+    .item.done {
+      background: #f4f4f5;
+      border-color: #d4d4d8;
+    }
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .item.done .item-text {
+      text-decoration: line-through;
+      color: #71717a;
+    }
+    .check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #d4d4d8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .item.done .check {
+      background: #111827;
+      border-color: #111827;
+    }
+    .add-row {
+      display: flex;
+      gap: 8px;
+    }
+    .add-row input {
+      flex: 1;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .add-row input:focus { border-color: #111827; }
+    .add-row button {
+      border: 0;
+      background: #111827;
+      color: #fff;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tip {
+      font-size: 12px;
+      color: #71717a;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a class="back-link" href="../../index.html">← 아카이브로 돌아가기</a>
+      <span class="pill">HTML LIVE TEMPLATE</span>
+    </div>
+
+    <div class="card">
+      <h1>오늘의 미니멀 루틴</h1>
+      <p class="sub">체크한 내용은 이 브라우저에 자동 저장됩니다.</p>
+      <div class="progress-bar"><div id="fill" class="progress-fill"></div></div>
+      <div class="progress-meta">
+        <span>오늘 달성률</span>
+        <strong id="pct">0%</strong>
+      </div>
+    </div>
+
+    <div id="list" class="list"></div>
+
+    <form id="add-form" class="add-row">
+      <input id="new-habit" type="text" placeholder="새 루틴 추가하기..." autocomplete="off" />
+      <button type="submit">추가</button>
+    </form>
+
+    <p class="tip">
+      💡 사파리/크롬에서 <strong>‘홈 화면에 추가’</strong>하면 앱처럼 바로 열어 쓸 수 있습니다.
+    </p>
+  </div>
+
+  <script>
+    const KEY = "minimal-routine-demo-v1";
+    const DEFAULT_ITEMS = [
+      { id: 1, text: "아침 물 한 잔 마시기", done: true },
+      { id: 2, text: "오늘 가장 중요한 일 1가지 끝내기", done: false },
+      { id: 3, text: "독서 또는 인사이트 기록 15분", done: false },
+      { id: 4, text: "자기 전 스마트폰 멀리 두기", done: false }
+    ];
+
+    let items = JSON.parse(localStorage.getItem(KEY) || "null") || DEFAULT_ITEMS;
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(items));
+    }
+
+    function render() {
+      const list = document.getElementById("list");
+      list.innerHTML = items.map(it => `
+        <div class="item ${it.done ? "done" : ""}" onclick="toggle(${it.id})">
+          <div class="item-left">
+            <span class="check">${it.done ? "✓" : ""}</span>
+            <span class="item-text">${it.text.replace(/</g, "&lt;")}</span>
+          </div>
+        </div>
+      `).join("");
+
+      const doneCount = items.filter(i => i.done).length;
+      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+      document.getElementById("fill").style.width = pct + "%";
+      document.getElementById("pct").textContent = `${pct}% (${doneCount}/${items.length})`;
+    }
+
+    window.toggle = function(id) {
+      items = items.map(i => i.id === id ? { ...i, done: !i.done } : i);
+      save();
+      render();
+    };
+
+    document.getElementById("add-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const input = document.getElementById("new-habit");
+      const val = input.value.trim();
+      if (!val) return;
+      items.push({ id: Date.now(), text: val, done: false });
+      input.value = "";
+      save();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

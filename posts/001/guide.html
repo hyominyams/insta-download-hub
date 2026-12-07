@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>샘플 PDF 안내자료 (인쇄·PDF 저장 가능)</title>
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: #fafafa;
+      color: #111827;
+      font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.65;
+    }
+    .doc {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+    .toolbar {
+      max-width: 640px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .toolbar a {
+      color: #52525b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .print-btn {
+      border: 0;
+      background: #111827;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: #f4f4f5;
+      color: #52525b;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; }
+    h2 { margin: 24px 0 8px; font-size: 16px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    p, li { font-size: 14px; color: #3f3f46; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .doc { border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="../../index.html">← 아카이브로 돌아가기</a>
+    <button class="print-btn" onclick="window.print()">PDF로 저장 / 인쇄</button>
+  </div>
+  <article class="doc">
+    <span class="badge">GUIDE SAMPLE · 실제 운영 시 .pdf 파일로 교체하세요</span>
+    <h1>HTML 템플릿 활용 안내서</h1>
+    <p>이 문서는 샘플 가이드 페이지입니다. 실제 운영 시 <code>posts/004/guide.pdf</code> 파일을 넣고 <code>data/posts.js</code>의 <code>pdfUrl</code>만 연결하면 모바일에서도 PDF가 바로 열립니다.</p>
+
+    <h2>1. 모바일에서 가장 편하게 쓰는 법</h2>
+    <ol>
+      <li>아카이브에서 <strong>‘템플릿 바로 써보기 (Web)’</strong> 버튼을 누릅니다.</li>
+      <li>사파리/크롬 공유 메뉴에서 <strong>‘홈 화면에 추가’</strong>를 선택하면 앱처럼 사용할 수 있습니다.</li>
+    </ol>
+
+    <h2>2. PC에서 원본 HTML 수정하는 법</h2>
+    <ol>
+      <li>상세 화면의 <strong>‘HTML 원본 받기’</strong>를 눌러 파일을 저장합니다.</li>
+      <li>크롬·사파리·엣지 브라우저로 열거나 메모장/VS Code로 문구와 색상을 자유롭게 커스터마이징하세요.</li>
+    </ol>
+  </article>
+</body>
+</html>
