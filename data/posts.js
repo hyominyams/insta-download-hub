@@ -16,6 +16,30 @@ window.SITE_CONFIG = {
 
 window.POSTS = [
   {
+    "id": "003",
+    "isNew": true,
+    "title": "ChatGPT에 미리캔버스 연결하고 수업자료 만들기",
+    "shortTitle": "ChatGPT × 미리캔버스\n수업자료 만들기",
+    "category": "가이드",
+    "date": "2026.12.08",
+    "thumbnail": "posts/003/thumb.jpg",
+    "cardBg": "linear-gradient(145deg, #eef4ff, #265aec)",
+    "cardTextColor": "#111c33",
+    "description": "시·도교육청의 교육용 Pro 계정 준비부터 ChatGPT MiriCanvas 플러그인 연결, 파란색 @MiriCanvas 활성화 확인, 수업자료 생성까지 순서대로 정리했습니다",
+    "includes": [
+      "전남 아이모두 교육용 Pro 적용 절차 및 교육청별 공식 안내",
+      "공식 연결 화면, 워크스페이스 승인, @MiriCanvas 호출 방법",
+      "복사 가능한 교사용 프롬프트 4종 및 HTML 가이드 · PDF A4 7쪽"
+    ],
+    "templateUrl": "posts/003/template.html",
+    "downloadHtmlUrl": "posts/003/template.html",
+    "downloadFileName": "ChatGPT_미리캔버스_교사용_실무가이드.html",
+    "pdfUrl": "posts/003/guide.pdf",
+    "pdfFileName": "ChatGPT_미리캔버스_교사용_실무가이드.pdf",
+    "pdfSize": "586 KB",
+    "htmlSize": "415 KB"
+  },
+  {
     "id": "002",
     "isNew": true,
     "title": "저비용으로 AI 교육영상 만들기",
@@ -64,4 +88,3 @@ window.POSTS = [
     "htmlSize": "3.1 MB"
   }
 ];
-
