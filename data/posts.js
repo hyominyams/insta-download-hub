@@ -16,6 +16,30 @@ window.SITE_CONFIG = {
 
 window.POSTS = [
   {
+    "id": "002",
+    "isNew": true,
+    "title": "저비용으로 AI 교육영상 만들기",
+    "shortTitle": "저비용 AI\n교육영상 만들기",
+    "category": "가이드",
+    "date": "2026.12.07",
+    "thumbnail": "posts/002/thumb.jpg",
+    "cardBg": "linear-gradient(145deg, #fff8e8, #f5d99b)",
+    "cardTextColor": "#393733",
+    "description": "전남교육청 계정의 실제 50크레딧 확인부터 저비용 Omni Flash, Computer Use, ElevenLabs TTS, HyperFrames 편집까지. 필요한 장면만 생성해 교육 영상 제작비를 줄이는 방법을 정리했습니다.",
+    "includes": [
+      "전남교육청 계정 50크레딧 실제 화면 및 Omni Flash 설정·비용 비교",
+      "임진왜란·증산 실제 렌더 캡처, 대표 프롬프트 6개",
+      "HTML 웹 가이드 · 8쪽 PDF · 간편 제작 스킬"
+    ],
+    "templateUrl": "posts/002/template.html",
+    "downloadHtmlUrl": "posts/002/template.html",
+    "downloadFileName": "저비용_AI교육영상_제작노트.html",
+    "pdfUrl": "posts/002/guide.pdf",
+    "pdfFileName": "저비용_AI교육영상_제작노트.pdf",
+    "pdfSize": "2.1 MB",
+    "htmlSize": "1.7 MB"
+  },
+  {
     "id": "001",
     "isNew": true,
     "title": "Aside 2.0 업데이트 · 활용 팁 & 프롬프트 모음집",
@@ -40,3 +64,4 @@ window.POSTS = [
     "htmlSize": "3.1 MB"
   }
 ];
+
