@@ -16,6 +16,30 @@ window.SITE_CONFIG = {
 
 window.POSTS = [
   {
+    "id": "005",
+    "isNew": true,
+    "title": "Muse · Pickle 시작 가이드",
+    "shortTitle": "Muse · Pickle\n시작 가이드",
+    "category": "가이드",
+    "date": "2026.12.10",
+    "thumbnail": "posts/005/thumb.jpg",
+    "cardBg": "linear-gradient(145deg, #f6f1e6, #b8d2ae)",
+    "cardTextColor": "#243b35",
+    "description": "Muse와 Pickle의 기초 사용법부터 실제 활용 캡처, 육아 기록기 미니앱까지. Muse VM에 이음오피스 CLI를 먼저 설치하고 HWPX 문서를 생성하는 순서를 실전 프롬프트와 함께 정리했습니다.",
+    "includes": [
+      "실제 활용 캡처 7가지 · 전화·메일·일정·파일·육아 기록기 미니앱",
+      "Muse VM에 이음오피스 CLI 먼저 설치 → HWPX 생성·확인",
+      "복사 가능한 실전 프롬프트 · HTML 가이드 · PDF 16쪽"
+    ],
+    "templateUrl": "posts/005/template.html",
+    "downloadHtmlUrl": "posts/005/template.html",
+    "downloadFileName": "MusePickle_시작가이드.html",
+    "pdfUrl": "posts/005/guide.pdf",
+    "pdfFileName": "MusePickle_시작가이드.pdf",
+    "pdfSize": "4.11 MB (4,111,087 bytes)",
+    "htmlSize": "2.68 MB (2,683,611 bytes)"
+  },
+  {
     "id": "004",
     "isNew": true,
     "title": "나노바나나 3 실전 가이드 · 사진 한 장에서 GIF·레이어까지",
