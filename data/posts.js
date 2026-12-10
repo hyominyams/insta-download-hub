@@ -25,18 +25,18 @@ window.POSTS = [
     "thumbnail": "posts/004/thumb.jpg",
     "cardBg": "linear-gradient(145deg, #111113, #FFE14D)",
     "cardTextColor": "#111113",
-    "description": "Gemini 나노바나나 3로 사진 한 장을 캐릭터로 만들고 8컷 동작 시트, 움직이는 GIF, 레이어 분리까지. 짧을수록 리얼해지는 실사 프롬프트와 복붙 프롬프트를 정리했습니다.",
+    "description": "Gemini 나노바나나 3로 사진 한 장을 캐릭터로 만들고 8컷 동작 시트, 움직이는 GIF, 레이어 분리까지. 프롬프트 어렵게 생각하지 말고 대충 던져도 되는 실사 사진 예시와 복붙 프롬프트까지 정리했습니다.",
     "includes": [
       "얼굴 고정 → 8컷 시트 → GIF 3단계 실습 (GIF 3종 포함)",
       "레이어 분리 투명 PNG 5장 · 레이어 홈페이지 만들기",
-      "복사 가능한 프롬프트 12개 · HTML 가이드 · PDF A4 11쪽"
+      "복사 가능한 프롬프트 12개 · HTML 가이드 · PDF A4 6쪽"
     ],
     "templateUrl": "posts/004/template.html",
     "downloadHtmlUrl": "posts/004/template.html",
     "downloadFileName": "나노바나나3_실전가이드.html",
     "pdfUrl": "posts/004/guide.pdf",
     "pdfFileName": "나노바나나3_실전가이드.pdf",
-    "pdfSize": "8.5 MB",
+    "pdfSize": "8.4 MB",
     "htmlSize": "6.0 MB"
   },
   {
